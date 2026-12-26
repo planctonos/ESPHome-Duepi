@@ -1,6 +1,11 @@
 time:
   - platform: sntp
     id: homeassistant_time
+    timezone: Europe/Paris
+    servers:
+      - 0.pool.ntp.org
+      - 1.pool.ntp.org
+      - 2.pool.ntp.org
     on_time:
       - seconds: 2
         minutes: 30
