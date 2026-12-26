@@ -1,5 +1,5 @@
 time:
-  - platform: homeassistant
+  - platform: sntp
     id: homeassistant_time
     on_time:
       - seconds: 2
