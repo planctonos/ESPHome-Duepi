@@ -62,7 +62,7 @@ time:
                           timeout: 100ms
                       - if:
                           condition:
-                            lambda: 'return (id(pellet_speed).state != id(fan_mode) && id(burner_status).state != "Off" && id(burner_status).state != "Cooling down");'
+                            lambda: 'return (id(pellet_speed).state != id(fan_mode) && (id(burner_status).state == "Stove On" || id(burner_status).state == "Stove On, Clean"));'
                           then:
                             - script.execute:
                                 id: UART_CMD
