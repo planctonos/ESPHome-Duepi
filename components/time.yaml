@@ -64,7 +64,7 @@ interval:
                       timeout: 100ms
                   - if:
                       condition:
-                        lambda: 'return (id(pellet_speed).state != id(fan_mode) && (id(burner_status).state == "Stove On" || id(burner_status).state == "Stove On, Clean"));'
+                        lambda: 'return (!std::isnan(id(pellet_speed).state) && id(pellet_speed).state >= 1 && id(pellet_speed).state <= 5 && id(fan_mode) >= 1 && id(fan_mode) <= 5 && (int)id(pellet_speed).state != id(fan_mode) && (id(burner_status).state == "Stove On" || id(burner_status).state == "Stove On, Clean"));'
                       then:
                         - script.execute:
                             id: UART_CMD
